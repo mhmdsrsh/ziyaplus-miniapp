@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>استودیو خواب و شفافیت ضیا پلاس | مینی‌اپ تلگرام</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23133558'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='28' font-weight='bold' fill='%23c2a66b'%3E%D8%B6+%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-day">
+  <!-- Desktop Shell Controls (hidden inside real Telegram mobile) -->
+  <div class="desktop-toolbar" id="desktopToolbar">
+    <div class="toolbar-brand">
+      <span class="dot-live"></span>
+      <span>پیش‌نمایش مینی‌اپ تلگرام <strong>ضیا پلاس</strong></span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="toolbar-btn" id="openBotSimBtn" type="button">💬 شبیه‌ساز پیام‌های ربات</button>
+      <button class="toolbar-btn" id="toggleFrameBtn" type="button">🖥️ تمام‌صفحه</button>
+    </div>
+  </div>
+
+  <!-- Telegram Mini App Frame -->
+  <div class="tg-shell" id="tgShell">
+    <!-- Top Telegram-like Header -->
+    <header class="app-header">
+      <div class="header-right">
+        <div class="brand-avatar" title="ضیا پلاس">
+          <img
+            src="https://ziyaplus.com/wp-content/uploads/2026/07/ziyaplus-logo-text.jpg"
+            alt="لوگو ضیا پلاس"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="brand-fallback" style="display:none;">ض+</span>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <h1>استودیو خواب ضیا پلاس</h1>
+            <span class="verified-badge" title="تضمین اصالت کارخانه">✓</span>
+          </div>
+          <p class="brand-sub" id="headerSubtitle">شفافیت تولید • مشاوره هوشمند خواب</p>
+        </div>
+      </div>
+
+      <div class="header-left">
+        <button class="pill-stars" id="starsBadgeBtn" type="button" title="ستاره‌های باشگاه خواب">
+          <span>⭐</span>
+          <span id="starsCount">45</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="حالت شب (آرامش خواب)">🌙</button>
+        <button class="icon-btn cart-trigger" id="cartOpenBtn" type="button" title="سبد و پیش‌فاکتور">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="app-main" id="appMain">
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section class="tab-panel active" id="tab-home">
+        <!-- Hero Feel-Good Card -->
+        <div class="hero-card">
+          <div class="hero-badge">✨ تجربه جدید خرید بی‌دغدغه تشک و ابر</div>
+          <h2>خواب راحت با شفافیتِ واقعی</h2>
+          <p>اینجا قبل از خرید می‌تونی توی تشک رو ببینی، نرمی ابرها رو مقایسه کنی، تست ۳۰ ثانیه‌ای خواب بدی و حتی با صداهای شبانه آرامش بگیری.</p>
+          <div class="hero-cta-row">
+            <button class="btn-gold" data-goto-tab="tools" data-tool="quiz" type="button">🧠 تست ۳۰ ثانیه‌ای تشک‌یاب</button>
+            <button class="btn-ghost-light" data-goto-tab="lab" type="button">🔬 ببین توی تشک چیه</button>
+          </div>
+        </div>
+
+        <!-- Quick Interactive Mood / Daily Value Strip -->
+        <div class="card mood-card">
+          <div class="section-head">
+            <h3>الان دنبال چی هستی؟</h3>
+            <span class="chip-soft">+امتیاز خواب</span>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-tile" data-goto-tab="tools" data-tool="quiz" type="button">
+              <span class="qt-icon">🛏️</span>
+              <strong>کمردرد یا انتخاب تشک</strong>
+              <small>پیشنهاد علمی بر اساس وزن و پوزیشن خواب</small>
+            </button>
+            <button class="quick-tile" data-goto-tab="tools" data-tool="foam" type="button">
+              <span class="qt-icon">📐</span>
+              <strong>ابر مبل و برش سفارشی</strong>
+              <small>محاسبه ابعاد، دانسیته و پیش‌فاکتور فوری</small>
+            </button>
+            <button class="quick-tile" data-goto-tab="lab" type="button">
+              <span class="qt-icon">🔍</span>
+              <strong>تست لایه‌ها و فوم‌ها</strong>
+              <small>تشریح X-Ray + سفارش باکس نمونه لمس</small>
+            </button>
+            <button class="quick-tile" data-goto-tab="sleep" type="button">
+              <span class="qt-icon">🎧</span>
+              <strong>گوشه آرامش شبانه</strong>
+              <small>صدای باران + ساعت طلایی بیداری</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Transparency Feed (Trust Builder) -->
+        <div class="card">
+          <div class="section-head">
+            <h3>🔴 گزارش زنده شفافیت کارگاه</h3>
+            <span class="chip-outline">امروز در خط تولید</span>
+          </div>
+          <p class="muted-sm">برای سفارش‌های سفارشی، قبل از دوخت نهایی رویه، عکس واقعی لایه‌های داخل تشک در ربات برات ارسال می‌شه:</p>
+          <div class="trust-feed" id="trustFeed"></div>
+        </div>
+
+        <!-- Real Value Offer (No fake 00:00 countdown) -->
+        <div class="card offer-banner">
+          <div class="offer-icon">📦</div>
+          <div class="offer-body">
+            <h4>هنوز برای خرید آنلاین دو دلی؟ «باکس لمس» بگیر!</h4>
+            <p>۶ مکعب واقعی از ابر ۱۲ و ۲۸ کیلویی، فوم سرد، ریباند، مموری فوم و پارچه تشک برات ارسال می‌شه؛ هزینه‌اش هم از اولین خریدت کسر می‌شه.</p>
+            <button class="btn-navy btn-sm" id="orderSampleFromHome" type="button">سفارش پک نمونه لمس (۲۹۰ هزار تومان قابل کسر)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TRANSPARENCY LAB ==================== -->
+      <section class="tab-panel" id="tab-lab">
+        <div class="panel-intro">
+          <h2>🔬 آزمایشگاه شفافیت ضیا پلاس</h2>
+          <p>هیچ چیز پشت روکش پارچه‌ای پنهان نیست. مدل تشک رو انتخاب کن و لایه‌هاش رو باز کن!</p>
+        </div>
+
+        <!-- Mattress X-Ray Selector -->
+        <div class="card">
+          <div class="xray-header">
+            <div class="pill-scroll" id="xrayModelTabs"></div>
+            <button class="btn-gold btn-sm" id="xrayToggleBtn" type="button">✨ باز کردن لایه‌ها (X-Ray)</button>
+          </div>
+
+          <div class="xray-stage" id="xrayStage">
+            <!-- Exploded interactive layers rendered by JS -->
+          </div>
+
+          <div class="layer-inspector" id="layerInspector">
+            <span class="inspector-badge">روی هر لایه کلیک کن</span>
+            <h4>مشخصات فنی لایه</h4>
+            <p>با کلیک روی هر لایه، نوع مواد اولیه، دانسیته واقعی و دلیل استفاده از اون رو اینجا ببین.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Foam Compression Simulator -->
+        <div class="card">
+          <div class="section-head">
+            <h3>🫧 تست لمس و فشردگی ابر و فوم</h3>
+            <span class="chip-soft">شبیه‌ساز واقعی</span>
+          </div>
+          <p class="muted-sm">روی هر فوم کلیک کن یا نگه دار تا میزان فرورفتگی، سرعت برگشت و کاربرد درستش رو ببینی:</p>
+          <div class="foam-sim-list" id="foamSimList"></div>
+        </div>
+
+        <!-- Real Proof Videos / Tests -->
+        <div class="card">
+          <div class="section-head">
+            <h3>🎥 آزمایش‌های مقایسه واقعی</h3>
+            <span class="chip-outline">بدون روتوش</span>
+          </div>
+          <div class="proof-grid" id="proofGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: TOOLS & BUILDERS ==================== -->
+      <section class="tab-panel" id="tab-tools">
+        <div class="segmented-control" id="toolsSegment">
+          <button class="seg-btn active" data-tool-view="quiz" type="button">🧠 تشک‌یاب</button>
+          <button class="seg-btn" data-tool-view="custom" type="button">🛏️ بساز و ببین</button>
+          <button class="seg-btn" data-tool-view="foam" type="button">📐 حسابگر ابر</button>
+        </div>
+
+        <!-- Sub-view 1: Sleep Quiz -->
+        <div class="tool-view active" id="tool-quiz">
+          <div class="card" id="quizContainer"></div>
+        </div>
+
+        <!-- Sub-view 2: Custom Mattress Layer Builder -->
+        <div class="tool-view" id="tool-custom">
+          <div class="card">
+            <div class="section-head">
+              <h3>🎨 کارگاه آنلاین تشک سفارشی</h3>
+              <span class="chip-soft">ابعاد و سفتی دلخواه</span>
+            </div>
+            <p class="muted-sm">برای تخت‌های غیراستاندارد، کمپر، کودک یا زوج‌هایی با وزن متفاوت، تشکت رو لایه به لایه بساز:</p>
+
+            <div class="builder-preview" id="customBuilderPreview"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>طول (سانتی‌متر): <strong id="cmLenVal">200</strong></label>
+                <input type="range" id="cmLen" min="120" max="220" step="5" value="200" />
+              </div>
+              <div class="field">
+                <label>عرض (سانتی‌متر): <strong id="cmWidthVal">160</strong></label>
+                <input type="range" id="cmWidth" min="70" max="200" step="5" value="160" />
+              </div>
+              <div class="field">
+                <label>درجه نرمی تا سفتی: <strong id="cmFirmVal">6 / 10 (متعادل طبی)</strong></label>
+                <input type="range" id="cmFirm" min="2" max="10" step="1" value="6" />
+              </div>
+              <div class="field">
+                <label>هسته مرکزی</label>
+                <select id="cmCore">
+                  <option value="pocket">فنر منفصل پاکتی (ضد انتقال لرزش)</option>
+                  <option value="rebond">ابر ریباند طبی فشرده (بدون فنر - فوق‌طبی)</option>
+                  <option value="bonnell">فنر متصل تقویت‌شده</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>لایه راحتی رویی</label>
+                <select id="cmTop">
+                  <option value="memory">مموری فوم ۶۰ کیلویی (ضد فشار مفاصل)</option>
+                  <option value="cold">فوم سرد ارتجاعی (خنک و بادوام)</option>
+                  <option value="pu28">ابر ۲۸ کیلویی ویژه</option>
+                </select>
+              </div>
+              <div class="field check-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="cmDualFirm" />
+                  <span>دو-سفتی برای زوج‌ها (یک سمت سفت‌تر، یک سمت نرم‌تر)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="cmZipper" checked />
+                  <span>زیپ بازرسی شفافیت (مشاهده لایه‌های داخل تشک)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="price-summary-box">
+              <div>
+                <small>برآورد قیمت ساخت سفارشی:</small>
+                <div class="big-price" id="cmTotalPrice">۰ تومان</div>
+              </div>
+              <button class="btn-gold" id="addCustomMattressBtn" type="button">افزودن به پیش‌فاکتور</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view 3: Smart Foam Cut & Price Calculator -->
+        <div class="tool-view" id="tool-foam">
+          <div class="card">
+            <div class="section-head">
+              <h3>📐 محاسبه‌گر هوشمند ابر، فوم و برش</h3>
+              <span class="chip-soft">خانگی و کارگاهی</span>
+            </div>
+            <p class="muted-sm">ابعاد قطعه مورد نیازت رو بده تا بهترین دانسیته رو پیشنهاد بدیم و جلوی خرید اشتباه گرفته بشه:</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>کاربرد این ابر یا فوم چیه؟</label>
+                <select id="foamUsage">
+                  <option value="sofa_seat">نشیمن مبل راحتی / کاناپه</option>
+                  <option value="sofa_back">پشتی مبل و تکیه‌گاه</option>
+                  <option value="mattress">تشک مهمان / طبی</option>
+                  <option value="packaging">بسته‌بندی / عایق صدا و ضربه</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>نوع ابر یا فوم</label>
+                <select id="foamType">
+                  <option value="cold">فوم سرد (تضمین برگشت‌پذیری)</option>
+                  <option value="pu28">ابر پلی‌یورتان ۲۸ کیلویی</option>
+                  <option value="rebond">ابر ریباند فشرده</option>
+                  <option value="memory60">ابر مموری فوم ۶۰ کیلویی</option>
+                  <option value="pu12">ابر پلی‌یورتان ۱۲ کیلویی</option>
+                  <option value="pe">فوم پلی‌اتیلن</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="foam-advisor-alert" id="foamAdvisorAlert"></div>
+
+            <div class="dims-row">
+              <div class="field">
+                <label>طول (cm)</label>
+                <input type="number" id="foamL" value="180" min="10" max="300" />
+              </div>
+              <div class="field">
+                <label>عرض (cm)</label>
+                <input type="number" id="foamW" value="70" min="10" max="200" />
+              </div>
+              <div class="field">
+                <label>ضخامت (cm)</label>
+                <input type="number" id="foamH" value="10" min="1" max="50" />
+              </div>
+              <div class="field">
+                <label>تعداد</label>
+                <input type="number" id="foamQty" value="2" min="1" max="100" />
+              </div>
+            </div>
+
+            <div class="cut-visual-box" id="cutVisualBox"></div>
+
+            <div class="price-summary-box">
+              <div>
+                <small id="foamMetaStats">حجم کل و برآورد</small>
+                <div class="big-price" id="foamCalcPrice">۰ تومان</div>
+              </div>
+              <button class="btn-navy" id="addCustomFoamBtn" type="button">ثبت در پیش‌فاکتور</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: CATALOG (SITE STRUCTURE) ==================== -->
+      <section class="tab-panel" id="tab-catalog">
+        <div class="panel-intro">
+          <h2>🛍️ محصولات ضیا پلاس</h2>
+          <p>ساختار کامل دسته‌بندی‌های سایت به همراه مقایسه ساده و ارسال به سراسر کشور</p>
+        </div>
+
+        <div class="cat-tabs" id="catalogCategoryTabs">
+          <button class="cat-pill active" data-cat="all" type="button">همه محصولات</button>
+          <button class="cat-pill" data-cat="mattress" type="button">تشک‌ها</button>
+          <button class="cat-pill" data-cat="foam" type="button">ابر و اسفنج</button>
+          <button class="cat-pill" data-cat="bedding" type="button">محصولات خواب</button>
+        </div>
+
+        <div class="compare-strip" id="compareStrip">
+          <span>⚖️ مقایسه سریع: <strong>الترا</strong> در برابر <strong>هیبریدی</strong></span>
+          <button class="btn-outline-sm" id="openCompareModalBtn" type="button">ببین کدوم برات بهتره</button>
+        </div>
+
+        <div class="product-list" id="catalogGrid"></div>
+      </section>
+
+      <!-- ==================== TAB 5: SLEEP CORNER & PROFILE ==================== -->
+      <section class="tab-panel" id="tab-sleep">
+        <!-- Ambient Sleep Sound Mixer -->
+        <div class="card sleep-sanctuary">
+          <div class="section-head">
+            <h3>🎧 گوشه آرامش شبانه</h3>
+            <span class="chip-gold" id="audioStatusChip">آماده پخش</span>
+          </div>
+          <p class="muted-sm">حتی اگه امشب قصد خرید نداری، صدای آرامش‌بخش رو روشن کن، تایمر بذار و راحت بخواب (ساخته‌شده با صدای زنده، بدون مصرف اینترنت اضافه).</p>
+
+          <div class="sound-grid" id="soundGrid">
+            <button class="sound-card" data-sound="rain" type="button">
+              <span class="snd-emoji">🌧️</span>
+              <strong>باران آرام</strong>
+              <small>روی شیشه اتاق</small>
+            </button>
+            <button class="sound-card" data-sound="fire" type="button">
+              <span class="snd-emoji">🔥</span>
+              <strong>شومینه گرم</strong>
+              <small>آرامش شب زمستون</small>
+            </button>
+            <button class="sound-card" data-sound="pink" type="button">
+              <span class="snd-emoji">🌊</span>
+              <strong>نویز صورتی خواب</strong>
+              <small>حذف صداهای مزاحم</small>
+            </button>
+            <button class="sound-card" data-sound="breeze" type="button">
+              <span class="snd-emoji">🌲</span>
+              <strong>نسیم جنگل شب</strong>
+              <small>تنفس عمیق و ریلکس</small>
+            </button>
+          </div>
+
+          <div class="audio-controls" id="audioControls">
+            <div class="vol-wrap">
+              <span>🔊 صدا</span>
+              <input type="range" id="soundVolume" min="0" max="100" value="55" />
+            </div>
+            <div class="timer-pills">
+              <button class="timer-btn active" data-mins="15" type="button">۱۵ دقیقه</button>
+              <button class="timer-btn" data-mins="30" type="button">۳۰ دقیقه</button>
+              <button class="timer-btn" data-mins="0" type="button">پخش مداوم</button>
+              <button class="stop-audio-btn" id="stopAudioBtn" type="button">⏹️ قطع</button>
+            </div>
+            <div class="timer-countdown" id="timerCountdown"></div>
+          </div>
+        </div>
+
+        <!-- Sleep Cycle Calculator -->
+        <div class="card">
+          <div class="section-head">
+            <h3>⏰ ماشین حساب ساعت طلایی خواب</h3>
+            <span class="chip-soft">چرخه ۹۰ دقیقه‌ای</span>
+          </div>
+          <p class="muted-sm">بگو فردا ساعت چند باید بیدار شی تا بگم چه ساعتی بخوابی که سرحال بیدار شی:</p>
+          <div class="wake-row">
+            <input type="time" id="wakeTimeInput" value="07:00" />
+            <button class="btn-navy btn-sm" id="calcSleepCycleBtn" type="button">محاسبه ساعت خواب</button>
+          </div>
+          <div class="cycle-results" id="cycleResults"></div>
+        </div>
+
+        <!-- Digital Passport & Guarantee -->
+        <div class="card">
+          <div class="section-head">
+            <h3>🪪 پاسپورت دیجیتال تشک و رهگیری تولید</h3>
+            <span class="chip-outline">نمونه واقعی</span>
+          </div>
+          <p class="muted-sm">کد روی لیبل تشک ضیا پلاس رو وارد کن (کد نمونه: <code>ZP-1405-88</code>):</p>
+          <div class="passport-search">
+            <input type="text" id="passportCodeInput" value="ZP-1405-88" />
+            <button class="btn-gold btn-sm" id="checkPassportBtn" type="button">بررسی شناسنامه</button>
+          </div>
+          <div class="passport-result" id="passportResult"></div>
+        </div>
+
+        <!-- Short Magazine Stories from Website Blog -->
+        <div class="card">
+          <div class="section-head">
+            <h3>📖 دانستنی‌های کوتاه از مجله ضیا پلاس</h3>
+            <span class="chip-soft">هر استوری +۵ ⭐</span>
+          </div>
+          <div class="story-list" id="storyList"></div>
+        </div>
+
+        <!-- Sleep Club & Consultant -->
+        <div class="card club-card">
+          <div class="section-head">
+            <h3>⭐ باشگاه خواب و مشاوره مستقیم</h3>
+            <strong id="clubStarsBig">45 ستاره</strong>
+          </div>
+          <p class="muted-sm">ستاره‌هات قابل تبدیل به ارسال رایگان، بالش طبی هدیه یا تخفیف باکس نمونه هستند.</p>
+          <div class="club-actions">
+            <button class="btn-navy" id="consultExpertBtn" type="button">📞 ارسال نتایج به کارشناس (09152000322)</button>
+            <button class="btn-outline" id="inviteFriendBtn" type="button">🎁 دعوت از دوست (+۵۰ ستاره)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Telegram Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" type="button">
+        <span class="nav-ico">🏠</span>
+        <span>خانه</span>
+      </button>
+      <button class="nav-item" data-tab="lab" type="button">
+        <span class="nav-ico">🔬</span>
+        <span>شفافیت</span>
+      </button>
+      <button class="nav-item" data-tab="tools" type="button">
+        <span class="nav-ico">🧠</span>
+        <span>ابزارها</span>
+      </button>
+      <button class="nav-item" data-tab="catalog" type="button">
+        <span class="nav-ico">🛏️</span>
+        <span>محصولات</span>
+      </button>
+      <button class="nav-item" data-tab="sleep" type="button">
+        <span class="nav-ico">🌙</span>
+        <span>گوشه خواب</span>
+      </button>
+    </nav>
+
+    <!-- Cart / Proforma Drawer -->
+    <div class="modal-backdrop" id="cartModal">
+      <div class="bottom-sheet">
+        <div class="sheet-head">
+          <h3>🧾 سبد خرید و پیش‌فاکتور ضیا پلاس</h3>
+          <button class="close-btn" data-close-modal="cartModal" type="button">✕</button>
+        </div>
+        <div class="sheet-body" id="cartItemsBody"></div>
+        <div class="sheet-foot">
+          <div class="total-line">
+            <span>جمع کل:</span>
+            <strong id="cartTotalText">۰ تومان</strong>
+          </div>
+          <div class="sheet-actions">
+            <button class="btn-gold full-w" id="sendOrderToBotBtn" type="button">ارسال پیش‌فاکتور به ربات و کارشناس</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Human-Friendly Comparison Modal -->
+    <div class="modal-backdrop" id="compareModal">
+      <div class="bottom-sheet">
+        <div class="sheet-head">
+          <h3>⚖️ کدوم تشک ضیا پلاس مناسب‌تره؟</h3>
+          <button class="close-btn" data-close-modal="compareModal" type="button">✕</button>
+        </div>
+        <div class="sheet-body" id="compareBody"></div>
+      </div>
+    </div>
+
+    <!-- Story Reader Modal -->
+    <div class="modal-backdrop" id="storyModal">
+      <div class="bottom-sheet">
+        <div class="sheet-head">
+          <h3 id="storyModalTitle">نکته خواب</h3>
+          <button class="close-btn" data-close-modal="storyModal" type="button">✕</button>
+        </div>
+        <div class="sheet-body" id="storyModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Telegram Bot Flow Simulator Modal -->
+    <div class="modal-backdrop" id="botSimModal">
+      <div class="bottom-sheet bot-sim-sheet">
+        <div class="sheet-head">
+          <h3>🤖 پیش‌نمایش پیام‌های ربات @ZiyaPlusBot</h3>
+          <button class="close-btn" data-close-modal="botSimModal" type="button">✕</button>
+        </div>
+        <div class="sheet-body">
+          <p class="muted-sm">ببین کاربر داخل خودِ چت تلگرام (قبل و بعد از مینی‌اپ) چه پیام‌های هوشمند و اعتمادسازی می‌گیره:</p>
+          <div class="tg-chat-sim" id="tgChatSim"></div>
+          <div class="bot-sim-triggers">
+            <button class="btn-outline-sm" data-sim-flow="welcome" type="button">👋 پیام خوش‌آمدگویی</button>
+            <button class="btn-outline-sm" data-sim-flow="production" type="button">📸 عکس مرحله تولید</button>
+            <button class="btn-outline-sm" data-sim-flow="care" type="button">🔄 یادآور ۶ ماهه مراقبت</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
